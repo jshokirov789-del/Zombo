@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1119" />
+    <title>Zombo Protocol</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game" aria-label="Zombo Protocol canvas"></canvas>
+
+      <div id="hud">
+        <div class="hud-row">
+          <div class="hud-block">
+            <div class="hud-label">Agent</div>
+            <div class="hud-bar">
+              <span id="player-health"></span>
+            </div>
+          </div>
+          <div class="hud-block right">
+            <div class="hud-label">Threats</div>
+            <div class="hud-value" id="enemy-count">0</div>
+          </div>
+        </div>
+        <div class="hud-row small">
+          <div class="hud-hint">A / D move, W or Space jump, Mouse shoot</div>
+        </div>
+      </div>
+
+      <div id="menu" class="overlay show">
+        <div class="panel">
+          <div class="title">Zombo Protocol</div>
+          <div class="subtitle">Signal lost. Survivors detected. Clear the sector.</div>
+          <div class="controls-list">
+            <div>Desktop: A / D move, W or Space jump, Mouse shoot</div>
+            <div>Mobile: Virtual joystick + Jump + Shoot</div>
+          </div>
+          <button id="start-btn" class="primary">Start Mission</button>
+        </div>
+      </div>
+
+      <div id="gameover" class="overlay">
+        <div class="panel">
+          <div class="title">Signal Failed</div>
+          <div class="subtitle">You were overwhelmed. Reboot the protocol.</div>
+          <button id="restart-btn" class="primary">Restart</button>
+        </div>
+      </div>
+
+      <div id="touch" class="touch">
+        <div class="joystick" id="joystick">
+          <div class="stick" id="stick"></div>
+        </div>
+        <div class="touch-buttons">
+          <button id="jump-btn" class="secondary">Jump</button>
+          <button id="shoot-btn" class="primary">Shoot</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
